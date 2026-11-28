@@ -147,7 +147,7 @@ public class GaleriaActivity extends AppCompatActivity {
         ArrayAdapter<String> adapter =
                 new ArrayAdapter<>(
                         this,
-                        android.R.layout.simple_spinner_dropdown_item,
+                        R.layout.spinner_item_categoria,
                         listaCategorias
                 );
         spinnerCategorias.setAdapter(adapter);

@@ -86,7 +86,7 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:background="@drawable/spinner_background"
-            android:popupBackground="@color/gris"
+            android:popupBackground="@drawable/spinner_popup_bg"
             android:layout_marginBottom="5dp"/>
 
         <!-- Descripción -->
@@ -162,6 +162,7 @@
                 android:layout_height="48dp"
                 android:backgroundTint="@color/verde2"
                 style="@style/BotonEstilo"
+                android:contentDescription="Confirmar"
                 app:icon="@drawable/check_icon"
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
