@@ -65,6 +65,17 @@
                 android:background="@drawable/input_fondo"
                 android:layout_marginBottom="16dp" />
 
+            <EditText
+                android:id="@+id/etTelefono"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="16dp"
+                android:hint="Teléfono"
+                android:inputType="phone"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:background="@drawable/input_fondo"/>
+
             <!-- campo msj -->
             <EditText
                 android:id="@+id/etMensaje"

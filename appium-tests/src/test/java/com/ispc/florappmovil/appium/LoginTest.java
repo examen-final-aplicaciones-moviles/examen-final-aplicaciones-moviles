@@ -31,10 +31,10 @@ import static org.junit.Assert.assertTrue;
  */
 public class LoginTest {
 
-    private static final String APPIUM_URL = "http://127.0.0.1:4723";
+    private static final String APPIUM_URL = "http://127.0.0.1:4723/wd/hub";
     private static final String PAQUETE = "com.ispc.florappmovil";
-    private static final String EMAIL = "docente@florapp.com";
-    private static final String PASSWORD = "UserPass123";
+    private static final String EMAIL = "qa-docente@gmail.com";
+    private static final String PASSWORD = "QADoc12?";
 
     private AndroidDriver driver;
     private WebDriverWait espera;
@@ -100,7 +100,19 @@ public class LoginTest {
     @After
     public void cerrarAppium() {
         if (driver != null) {
-            driver.quit();
+            try {
+                java.util.Map<String, Object> params = new java.util.HashMap<>();
+                params.put("appId", PAQUETE);
+                params.put("timeout", 5000);
+                driver.executeScript("mobile: terminateApp", params);
+            } catch (Exception ignorado) {
+                // Si ya se cerró o tardó más de lo esperado, continuamos con quit()
+            }
+            try {
+                driver.quit();
+            } catch (Exception ignorado) {
+                // Evita fallos en el teardown si la sesión ya cerró
+            }
         }
     }
 
