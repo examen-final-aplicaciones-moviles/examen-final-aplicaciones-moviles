@@ -52,8 +52,8 @@ public class ProfileTest {
         WebElement inputPassword = driver.findElement(AppiumBy.id(PAQUETE + ":id/etPassword"));
         WebElement btnConfirmarLogin = driver.findElement(AppiumBy.id(PAQUETE + ":id/btnLogin"));
 
-        inputUsuario.sendKeys("docente@florapp.com");
-        inputPassword.sendKeys("UserPass123");
+        inputUsuario.sendKeys("qa-docente@gmail.com");
+        inputPassword.sendKeys("QADoc12?");
         btnConfirmarLogin.click();
 
         // 2. Esperar que aparezca la barra de navegación o botón "Mi Perfil" en la Galería
@@ -63,13 +63,13 @@ public class ProfileTest {
         btnMiPerfilNav.click();
 
         // 3. Verificar que carguen los elementos principales de la vista de Perfil
-        WebElement tvNombrePerfil = espera.until(
-                ExpectedConditions.presenceOfElementLocated(AppiumBy.id(PAQUETE + ":id/tvNombrePerfil"))
+        WebElement etNombre = espera.until(
+                ExpectedConditions.presenceOfElementLocated(AppiumBy.id(PAQUETE + ":id/etNombre"))
         );
 
         // 4. Aserciones del caso TC-GP-01
-        assertNotNull("El contenedor del perfil del usuario debe estar presente", tvNombrePerfil);
-        assertTrue("El nombre de usuario en el perfil debe ser visible", tvNombrePerfil.isDisplayed());
+        assertNotNull("El campo de nombre del perfil debe estar presente", etNombre);
+        assertTrue("El campo de nombre del perfil debe ser visible", etNombre.isDisplayed());
     }
 
     @After
