@@ -15,6 +15,13 @@
         android:gravity="center"
         android:padding="24dp"
         >
+        <TextView
+            android:id="@+id/tvBienvenida"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/texto_principal" />
 
         <!-- Titulo -->
         <TextView

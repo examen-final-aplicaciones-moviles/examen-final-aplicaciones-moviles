@@ -65,7 +65,23 @@
             style="@style/BotonEstilo"
             android:text="Ingresar como invitado"
         />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_weight="0" />
+        <TextView
+            android:id="@+id/tvEquipoDesarrollo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="1dp"
+            android:layout_marginTop="50dp"
+            android:padding="1dp"
+            android:text="Equipo de Desarrollo"
+            android:textColor="@color/texto_principal"/>
 
 
     </LinearLayout>
+
 </ScrollView>
