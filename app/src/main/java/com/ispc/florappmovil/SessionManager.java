@@ -21,10 +21,22 @@ public class SessionManager {
     private static final String CLAVE_USUARIO_ID = "USUARIO_ID";
     private static final String CLAVE_ROL = "ROL_ID";
 
+    private static final String CLAVE_NOMBRE = "NOMBRE_USUARIO";
+
     private final SharedPreferences prefs;
 
     public SessionManager(Context context) {
         prefs = crearPreferencias(context.getApplicationContext());
+
+    }
+    public void guardarNombre(String nombre) {
+        prefs.edit()
+                .putString(CLAVE_NOMBRE, nombre)
+                .apply();
+    }
+
+    public String obtenerNombre() {
+        return prefs.getString(CLAVE_NOMBRE, null);
     }
 
     private static SharedPreferences crearPreferencias(Context context) {
@@ -83,6 +95,7 @@ public class SessionManager {
                 .remove(CLAVE_REFRESH)
                 .remove(CLAVE_USUARIO_ID)
                 .remove(CLAVE_ROL)
+                .remove(CLAVE_NOMBRE)
                 .commit();
     }
 }

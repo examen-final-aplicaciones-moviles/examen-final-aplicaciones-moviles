@@ -140,8 +140,14 @@ public class LoginActivity extends AppCompatActivity {
                         return;
                     }
 
-                    new SessionManager(LoginActivity.this).guardarSesion(
-                            datos.getAccess(), datos.getRefresh(), datos.getUser().getId(), datos.getUser().getRol());
+                    SessionManager sessionManager = new SessionManager(LoginActivity.this);
+                    sessionManager.guardarSesion(
+                            datos.getAccess(),
+                            datos.getRefresh(),
+                            datos.getUser().getId(),
+                            datos.getUser().getRol()
+                    );
+                    sessionManager.guardarNombre(datos.getUser().getNombre());
 
                     Toast.makeText(LoginActivity.this, "¡Bienvenido a FlorApp!", Toast.LENGTH_SHORT).show();
 
@@ -160,5 +166,7 @@ public class LoginActivity extends AppCompatActivity {
                 Toast.makeText(LoginActivity.this, "Error de red: Comprueba tu conexión", Toast.LENGTH_LONG).show();
             }
         });
+
     }
+
 }
