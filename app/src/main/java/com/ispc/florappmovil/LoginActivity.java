@@ -156,6 +156,12 @@ public class LoginActivity extends AppCompatActivity {
                     startActivity(intent);
                     finish();
 
+                } else if (response.code() == 429) {
+                    Toast.makeText(
+                            LoginActivity.this,
+                            "Demasiados intentos de inicio de sesión. Esperá un minuto e intentá de nuevo.",
+                            Toast.LENGTH_LONG
+                    ).show();
                 } else {
                     Toast.makeText(LoginActivity.this, "Correo o contraseña incorrectos", Toast.LENGTH_SHORT).show();
                 }
