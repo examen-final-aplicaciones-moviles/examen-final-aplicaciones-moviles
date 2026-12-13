@@ -26,7 +26,7 @@ El proyecto sigue un esquema cliente-servidor desacoplado:
 | Comunicación | API REST con JSON sobre **HTTPS** (Retrofit / OkHttp y HttpURLConnection) |
 | Imágenes | Glide (carga y caché), Photo Picker de Android (selección desde la galería) |
 | Sesión | `EncryptedSharedPreferences` (token cifrado con el Android Keystore) |
-| Servidor | API REST en **Django REST Framework** con autenticación **JWT** ([repositorio del backend](https://github.com/examen-final-aplicaciones-moviles/examen-final-backend.git)) |
+| Servidor | API REST en **Django REST Framework** con autenticación **JWT** ([repositorio del backend](https://github.com/examen-final-aplicaciones-moviles/examen-final-backend.git) |
 | Base de datos | MySQL en desarrollo local, SQLite en el servidor publicado |
 | Servidor publicado | [https://carlosb.pythonanywhere.com](https://carlosb.pythonanywhere.com/api/flora/categorias/) (PythonAnywhere) |
 
@@ -117,10 +117,10 @@ La dirección del servidor se configura en un único lugar: el archivo `local.pr
 **Opción A: servidor publicado (recomendada).** Agregar al final de `local.properties`:
 
 ```
-florapp.baseUrl=https://carlob.pythonanywhere.com/
+florapp.baseUrl=https://carlosb.pythonanywhere.com/
 ```
 
-**Opción B: backend local.** Levantar el backend en la PC siguiendo el [README del backend](https://github.com/1A-Dev-REGULAR/FlorAppBackEndRegular) con `python manage.py runserver 0.0.0.0:8000`, y agregar la IP de la PC:
+**Opción B: backend local.** Levantar el backend en la PC siguiendo el [README del backend](https://github.com/examen-final-aplicaciones-moviles/examen-final-backend.git) con `python manage.py runserver 0.0.0.0:8000`, y agregar la IP de la PC:
 
 ```
 florapp.ip=TU_IP
