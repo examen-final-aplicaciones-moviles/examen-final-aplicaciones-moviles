@@ -19,7 +19,7 @@ import static org.junit.Assert.assertTrue;
 
 public class RegisterTest {
 
-    private static final String APPIUM_URL = "http://127.0.0.1:4723";
+    private static final String APPIUM_URL = "http://127.0.0.1:4723/wd/hub";
     private static final String PAQUETE = "com.ispc.florappmovil";
 
     private AndroidDriver driver;
@@ -47,13 +47,13 @@ public class RegisterTest {
         espera.until(ExpectedConditions.elementToBeClickable(id("btnRegistrarse"))).click();
 
         // 2. Esperar a que cargue el formulario de Registro y llenar campos
-        espera.until(ExpectedConditions.visibilityOfElementLocated(id("etNombre"))).sendKeys("Carlos");
+        espera.until(ExpectedConditions.visibilityOfElementLocated(id("etNombre"))).sendKeys("Automatico");
         driver.findElement(id("etApellido")).sendKeys("Docente");
-        driver.findElement(id("etEmail")).sendKeys("carlos.docente@florapp.com");
+        driver.findElement(id("etEmail")).sendKeys("auto-docente@gmail.com");
         ocultarTeclado();
 
-        driver.findElement(id("etPassword")).sendKeys("Password123!");
-        driver.findElement(id("etConfirmarPassword")).sendKeys("Password123!");
+        driver.findElement(id("etPassword")).sendKeys("autoDo1?");
+        driver.findElement(id("etConfirmarPassword")).sendKeys("autoDo1?");
         ocultarTeclado();
 
         // 3. Aceptar términos y condiciones

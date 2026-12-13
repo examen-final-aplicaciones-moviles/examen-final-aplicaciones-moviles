@@ -105,7 +105,7 @@ Participaron en los Sprints 1 y 2: **Ignacio Martín Bentivoglio** y **María Fl
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/1A-Dev-REGULAR/FlorAppMovilRegular.git
+git clone https://github.com/examen-final-aplicaciones-moviles/examen-final-aplicaciones-moviles.git
 ```
 
 Abrir la carpeta `FlorAppMovilRegular` en Android Studio y esperar a que termine la sincronización de Gradle.
@@ -117,7 +117,7 @@ La dirección del servidor se configura en un único lugar: el archivo `local.pr
 **Opción A: servidor publicado (recomendada).** Agregar al final de `local.properties`:
 
 ```
-florapp.baseUrl=https://ericheredia.pythonanywhere.com/
+florapp.baseUrl=https://carlosb.pythonanywhere.com/
 ```
 
 **Opción B: backend local.** Levantar el backend en la PC siguiendo el [README del backend](https://github.com/examen-final-aplicaciones-moviles/examen-final-backend.git) con `python manage.py runserver 0.0.0.0:8000`, y agregar la IP de la PC:

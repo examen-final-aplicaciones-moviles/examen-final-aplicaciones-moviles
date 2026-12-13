@@ -63,5 +63,11 @@ public class IngresoActivity extends AppCompatActivity {
 
             dialog.show();
         });
+
+        TextView tvEquipoDesarrollo = findViewById(R.id.tvEquipoDesarrollo);
+        tvEquipoDesarrollo.setOnClickListener(v -> {
+            Intent intent = new Intent(IngresoActivity.this, EquipoDesarrolloActivity.class);
+            startActivity(intent);
+        });
     }
 }

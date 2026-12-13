@@ -64,6 +64,9 @@
         <activity
             android:name=".ABMUsuariosActivity"
             android:exported="false" />
+        <activity
+            android:name=".EquipoDesarrolloActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

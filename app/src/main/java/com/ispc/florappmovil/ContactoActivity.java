@@ -23,6 +23,8 @@ public class ContactoActivity extends AppCompatActivity {
     private static final String URL_INTERACCION = RetrofitClient.getBaseUrl() + "api/interacciones/";
     private EditText etNombre;
     private EditText etEmail;
+
+    private EditText etTelefono;
     private EditText etMensaje;
     private Button btnEnviarContacto;
 
@@ -33,6 +35,7 @@ public class ContactoActivity extends AppCompatActivity {
 
         etNombre = findViewById(R.id.etNombre);
         etEmail = findViewById(R.id.etEmail);
+        etTelefono = findViewById(R.id.etTelefono);
         etMensaje = findViewById(R.id.etMensaje);
         btnEnviarContacto = findViewById(R.id.btnEnviarContacto);
 
@@ -41,20 +44,21 @@ public class ContactoActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String nombre = etNombre.getText().toString().trim();
                 String email = etEmail.getText().toString().trim();
+                String telefono = etTelefono.getText().toString().trim();
                 String mensaje = etMensaje.getText().toString().trim();
 
-                if (nombre.isEmpty() || email.isEmpty() || mensaje.isEmpty()) {
+                if (nombre.isEmpty() || email.isEmpty() || telefono.isEmpty() || mensaje.isEmpty()) {
                     Toast.makeText(ContactoActivity.this, "Por favor complete todos los campos", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                enviarContactoBackend(nombre, email, mensaje);
+                enviarContactoBackend(nombre, email, telefono, mensaje);
             }
         });
 
         NavbarManager.setupNavbar(this, "contacto");
     }
-    private void enviarContactoBackend(String nombre, String email, String mensaje) {
+    private void enviarContactoBackend(String nombre, String email, String telefono, String mensaje) {
         btnEnviarContacto.setEnabled(false);
 
         new Thread(() -> {
@@ -64,6 +68,7 @@ public class ContactoActivity extends AppCompatActivity {
                 JSONObject json = new JSONObject();
                 json.put("nombre", nombre);
                 json.put("email", email);
+                json.put("telefono", telefono);
                 json.put("mensaje", mensaje);
 
                 URL url = new URL(URL_INTERACCION);
@@ -98,6 +103,7 @@ public class ContactoActivity extends AppCompatActivity {
             Toast.makeText(ContactoActivity.this, "¡Consulta enviada con éxito!", Toast.LENGTH_LONG).show();
             etNombre.setText("");
             etEmail.setText("");
+            etTelefono.setText("");
             etMensaje.setText("");
         } else if (codigo == 400) {
             Toast.makeText(ContactoActivity.this, "Datos inválidos o incompletos en el servidor", Toast.LENGTH_LONG).show();

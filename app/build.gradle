@@ -11,6 +11,7 @@ if (localPropsFile.exists()) {
     localPropsFile.withInputStream { localProps.load(it) }
 }
 def florappIp = localProps.getProperty('florapp.ip', '10.0.2.2').trim()
+def florappBaseUrl = localProps.getProperty('florapp.baseUrl', "http://${florappIp}:8000/").trim()
 
 android {
     namespace 'com.ispc.florappmovil'
@@ -26,7 +27,7 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // Dirección base de la API, armada con la IP de local.properties
-        buildConfigField "String", "BASE_URL", "\"http://${florappIp}:8000/\""
+        buildConfigField "String", "BASE_URL", "\"${florappBaseUrl}\""
     }
 
     buildFeatures {
@@ -37,6 +38,7 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            buildConfigField "String", "BASE_URL", "\"https://carlosb.pythonanywhere.com/\""
         }
     }
     compileOptions {

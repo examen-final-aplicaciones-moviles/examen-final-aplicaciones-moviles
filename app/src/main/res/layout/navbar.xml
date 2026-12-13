@@ -38,7 +38,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/icono_ficha"
-                android:tint="@color/black"
+                android:tint="@color/verde1"
                 tools:ignore="UseAppTint" />
             <TextView
                 android:id="@+id/txtFichas"
@@ -47,7 +47,7 @@
                 android:text="Fichas"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_semi_bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/verde1"/>
         </LinearLayout>
 
         <!-- Botón 2: Contacto -->
@@ -66,7 +66,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/icono_contacto"
-                android:tint="@color/black"
+                android:tint="@color/verde1"
                 tools:ignore="UseAppTint" />
             <TextView
                 android:id="@+id/txtContacto"
@@ -75,7 +75,7 @@
                 android:text="Contacto"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_semi_bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/verde1"/>
         </LinearLayout>
 
         <!-- Botón 3: Login / Mi Perfil (cambia según el rol) -->
@@ -94,7 +94,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/icono_usuario"
-                android:tint="@color/black"
+                android:tint="@color/verde1"
                 tools:ignore="UseAppTint" />
             <TextView
                 android:id="@+id/txtIngreso"
@@ -103,7 +103,7 @@
                 android:text="Ingreso"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_semi_bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/verde1"/>
         </LinearLayout>
 
         <!-- Botón 4: Gestión (oculto p/ invitados) -->
@@ -123,7 +123,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/icono_gestion"
-                android:tint="@color/black"
+                android:tint="@color/verde1"
                 tools:ignore="UseAppTint" />
             <TextView
                 android:id="@+id/txtGestion"
@@ -132,7 +132,7 @@
                 android:text="Gestión"
                 android:textSize="12sp"
                 android:fontFamily="@font/poppins_semi_bold"
-                android:textColor="@color/black"/>
+                android:textColor="@color/verde1"/>
         </LinearLayout>
 
     </LinearLayout>

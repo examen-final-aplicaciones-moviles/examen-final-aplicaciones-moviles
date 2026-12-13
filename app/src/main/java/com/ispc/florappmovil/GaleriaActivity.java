@@ -39,6 +39,16 @@ public class GaleriaActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_galeria);
+        TextView tvBienvenida = findViewById(R.id.tvBienvenida);
+        SessionManager session = new SessionManager(this);
+        String nombre = session.obtenerNombre();
+
+        if (nombre != null && !nombre.trim().isEmpty()) {
+            tvBienvenida.setText("Bienvenida " + nombre.trim());
+            tvBienvenida.setVisibility(View.VISIBLE);
+        } else {
+            tvBienvenida.setVisibility(View.GONE);
+        }
         spinnerCategorias = findViewById(R.id.spinnerCategorias);
         contenedorEspecies = findViewById(R.id.contenedorEspecies);
         spinnerCategorias.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -147,7 +157,7 @@ public class GaleriaActivity extends AppCompatActivity {
         ArrayAdapter<String> adapter =
                 new ArrayAdapter<>(
                         this,
-                        android.R.layout.simple_spinner_dropdown_item,
+                        R.layout.spinner_item_categoria,
                         listaCategorias
                 );
         spinnerCategorias.setAdapter(adapter);
