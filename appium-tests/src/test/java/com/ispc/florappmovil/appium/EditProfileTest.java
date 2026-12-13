@@ -22,7 +22,7 @@ public class EditProfileTest {
     private static final String APPIUM_URL = "http://127.0.0.1:4723/wd/hub";
     private static final String PAQUETE = "com.ispc.florappmovil";
     private static final String EMAIL = "qa-docente@gmail.com";
-    private static final String PASSWORD = "QADoc12?";
+    private static final String PASSWORD = "********";
 
     private AndroidDriver driver;
     private WebDriverWait espera;
